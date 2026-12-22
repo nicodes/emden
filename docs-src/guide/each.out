@@ -1,0 +1,5 @@
+sum of x: 100.0
+frozen 1 at x=11.0 y=2.0
+frozen 3 at x=31.0 y=2.0
+frozen walked: 2
+packed: true

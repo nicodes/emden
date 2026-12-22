@@ -1,0 +1,11 @@
+render: ChangeKind.Added slot 0
+render: ChangeKind.Updated slot 0
+render: caught up
+audit: Status.ChangesLost
+recovered: ChangeKind.Updated slot 0
+recovered: ChangeKind.Removed slot 0
+recovered: ChangeKind.Added slot 0
+recovered: caught up
+render: ChangeKind.Removed slot 0
+render: ChangeKind.Added slot 0
+render: caught up

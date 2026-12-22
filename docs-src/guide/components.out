@@ -1,0 +1,14 @@
+spawn: Status.Ok
+position: 3,4
+replace: Status.Ok
+insert again: Status.AlreadyPresent
+has frozen: false
+insert frozen: Status.Ok
+has frozen: true
+remove frozen: Status.Ok
+remove frozen again: Status.Missing
+stray bundle: Status.InvalidBundle, entities: 1
+tag 1: Status.Ok
+tag 2: Status.Ok
+tag 3: Status.Capacity
+frozen rows: 2

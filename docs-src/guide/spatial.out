@@ -1,0 +1,9 @@
+indexed: 8 of 16
+within 12 of (24, 0): 2
+in rectangle: slot 3 at 24,0
+in rectangle: slot 4 at 32,8
+in rectangle: slot 2 at 16,16
+at (16, 16): Status.Ok
+at (17, 16): Status.Missing
+after a despawn: 1
+stale walk: Status.Invalidated

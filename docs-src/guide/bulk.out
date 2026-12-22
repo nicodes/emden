@@ -1,0 +1,7 @@
+collect: Status.Ok, 10 entities
+collect into a short list: Status.Capacity, kept 4
+exhausted removed: 4
+entities: 6, markers: 6
+despawn_many: 6
+despawn_all: 0
+entities: 0

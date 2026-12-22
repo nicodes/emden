@@ -1,0 +1,6 @@
+positions: 5, position + velocity: 4
+mover 0 at x=0 speed 0
+mover 1 at x=10 speed 1
+mover 2 at x=20 speed 2
+selection ended: Status.Done
+after despawn: Status.Invalidated

@@ -1,0 +1,8 @@
+alive: true, entities: 1
+same slot: true, same generation: false
+old handle: Status.StaleEntity
+new handle: Status.Ok
+reset with the same owner: Status.WrongWorld
+reset with a new owner: Status.Ok
+pre-reset handle: Status.WrongWorld
+fifth spawn: Status.Capacity
