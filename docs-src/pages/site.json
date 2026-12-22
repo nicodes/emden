@@ -1,0 +1,24 @@
+{
+  "name": "Emden",
+  "url": "https://nicodes.github.io/emden/",
+  "repository": "https://github.com/nicodes/emden",
+  "description": "An entity component system library for Goose with typed component storage, queries, change tracking, deferred commands, a spatial index, and bulk operations.",
+  "assets": {
+    "movement.goose": "../downloads/movement.goose"
+  },
+  "pages": [
+    {
+      "slug": "start",
+      "label": "Quickstart"
+    },
+    {
+      "slug": "docs",
+      "label": "Docs",
+      "grouped": true
+    },
+    {
+      "slug": "benchmarks",
+      "label": "Benchmarks"
+    }
+  ]
+}

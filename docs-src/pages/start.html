@@ -1,0 +1,76 @@
+<section id="setup">
+  <h2 id="install">Install Goose</h2>
+  <p>Install <a href="https://github.com/aardappel/goose/releases/tag/v2026.4">Goose v2026.4</a> and put <code>goose</code> on your PATH. Run <code>goose --version</code> to check your installation. Emden is a Goose package, so there is nothing else to install, and <code>goose run</code> needs no C compiler.</p>
+  <div class="listing"><div class="listing-bar"><strong><span class="terminal-icon" aria-hidden="true"></span>Terminal</strong><button type="button" class="copy" data-copy aria-label="Copy command" hidden></button></div><pre tabindex="0"><code>goose --version</code></pre></div>
+</section>
+<section id="first-world">
+  <h2 id="move">Move an entity</h2>
+  <p>Save the example as <code>movement.goose</code>. The first run fetches <a href="https://github.com/nicodes/emden/releases/tag/v0.3.0">Emden v0.3.0</a> by its release tag. Read the <a href="https://github.com/nicodes/emden/releases/tag/v0.3.0">release notes</a> for what it includes.</p>
+  <div class="listing"><div class="listing-bar"><strong><span class="file-icon" aria-hidden="true"></span>movement.goose</strong><button type="button" class="copy" data-copy aria-label="Copy movement.goose" hidden></button></div><pre tabindex="0"><code>import emden from &quot;nicodes/emden@v0.3.0&quot;;
+
+struct Position { x: i32 }
+struct Velocity { x: i32 }
+struct MovementStores { position: emden::Store&lt;Position&gt;, velocity: emden::Store&lt;Velocity&gt; }
+struct Body { position: Position, velocity: Velocity }
+
+fn move(world: emden::World&lt;MovementStores&gt;&amp;) {
+    var query = emden::join(world, world.stores.position, world.stores.velocity);
+    while true {
+        let row = emden::next(world, query, world.stores.position, world.stores.velocity);
+        if row.status == emden::Status.Done { break; }
+        assert(row.status == emden::Status.Ok);
+        var position = Position { 0 };
+        var velocity = Velocity { 0 };
+        assert(emden::read(world, world.stores.position, row.entity, position) == emden::Status.Ok);
+        assert(emden::read(world, world.stores.velocity, row.entity, velocity) == emden::Status.Ok);
+        position.x += velocity.x;
+        assert(emden::replace(world, world.stores.position, row.entity, position) == emden::Status.Ok);
+    }
+}
+
+fn main() {
+    var world = emden::world&lt;MovementStores&gt;(1, 8) {
+        MovementStores { emden::store&lt;Position&gt;(8, 8), emden::store&lt;Velocity&gt;(8, 4) }
+    };
+    let body = emden::spawn(world, Body { Position { 2 }, Velocity { 3 } });
+    assert(body.status == emden::Status.Ok);
+    move(world);
+    move(world);
+
+    var position = Position { 0 };
+    assert(emden::read(world, world.stores.position, body.entity, position) == emden::Status.Ok);
+    print(&quot;Position after two steps: &quot;, position.x);
+}</code></pre></div>
+  <p><a href="@ROOT@assets/movement.goose" download>Download movement.goose</a></p>
+  <figure class="output"><figcaption class="command-bar"><span class="terminal-prompt" aria-hidden="true">$</span><code>goose run movement.goose</code><button type="button" class="copy" data-copy aria-label="Copy launch command" hidden></button></figcaption><pre>Position after two steps: 8</pre></figure>
+  <h3 id="how-it-works">How it works</h3>
+  <p>The schema <code>MovementStores</code> has one <code>Store</code> per component column. <code>world</code> takes an owner ID and an entity capacity, and each <code>store</code> a capacity and a row count. <code>spawn</code> checks a <code>Body</code> bundle against those columns. <code>join</code> visits the entities that have both components, and <code>read</code> and <code>replace</code> copy values out of and back into a store. Operations return a <code>Status</code> you check; <a href="@ROOT@docs/#status-codes">see what each one means</a>.</p>
+</section>
+<section id="repository">
+  <h2 id="clone">Run the repository examples</h2>
+  <p>Clone Emden to run the spatial index, the grid skirmish, and the benchmark. The Mise tasks pin Goose for you. Without Mise, run the files with <code>goose run</code>.</p>
+  <div class="listing"><div class="listing-bar"><strong><span class="terminal-icon" aria-hidden="true"></span>Terminal</strong><button type="button" class="copy" data-copy aria-label="Copy commands" hidden></button></div><pre tabindex="0"><code>git clone https://github.com/nicodes/emden.git
+cd emden
+mise trust
+mise run setup
+mise run example:spatial
+mise run example:replay
+mise run example:grid</code></pre></div>
+  <figure class="output"><figcaption class="command-bar"><span class="terminal-prompt" aria-hidden="true">$</span><code>mise run example:spatial</code><button type="button" class="copy" data-copy aria-label="Copy command" hidden></button></figcaption><pre>Units within 12 of (24, 0): 2
+Weak units removed: 6
+Units left: 2</pre></figure>
+  <p>The spatial index and bulk operations have shipped since v0.1.0, so the same <code>nicodes/emden@v0.3.0</code> import covers them. To pin a different revision, replace the tag with a full commit SHA.</p>
+</section>
+<section id="next">
+  <h2 id="what-next">What next</h2>
+  <p>You have a world, a typed component pair, and a join. Everything else builds on the same few calls.</p>
+  <dl class="api-map">
+    <div><dt><a href="@ROOT@docs/#ownership">Worlds and entities</a></dt><dd>Owner IDs, generational handles, and what each status means.</dd></div>
+    <div><dt><a href="@ROOT@docs/#selections">Selections and filters</a></dt><dd>Copy several components at once and require or exclude others.</dd></div>
+    <div><dt><a href="@ROOT@docs/#deferred">Command queues</a></dt><dd>Queue structural edits during a pass and flush them in order.</dd></div>
+    <div><dt><a href="@ROOT@docs/#histories">Change tracking</a></dt><dd>Let a renderer or network layer read what changed.</dd></div>
+    <div><dt><a href="@ROOT@docs/#spatial-index">Spatial index</a></dt><dd>Find the entities in a rectangle, a radius, or at a point.</dd></div>
+    <div><dt><a href="@ROOT@docs/#api-reference">API reference</a></dt><dd>Every type and function with its signature and errors.</dd></div>
+  </dl>
+</section>
+<div class="next-page"><a class="button primary" href="@ROOT@docs/">Explore the docs</a><a href="@ROOT@docs/#examples">Run the examples</a></div>

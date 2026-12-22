@@ -1,0 +1,39 @@
+<section class="hero wrap">
+  <div class="hero-copy">
+    <h1>An ECS library for <em>Goose.</em></h1>
+    <p class="lede">Store data in typed components, query entities, and run systems on your application’s schedule.</p>
+    <div class="actions">
+      <a class="button primary" href="@ROOT@start/">Get started</a>
+      <a class="button secondary" href="@ROOT@docs/">Read the docs</a>
+    </div>
+  </div>
+  <figure class="output">
+    <figcaption class="command-bar"><span class="terminal-prompt" aria-hidden="true">$</span><code>goose run examples/grid/cli.goose -- r strike</code><button type="button" class="copy" data-copy aria-label="Copy command" hidden></button></figcaption>
+    <pre aria-label="Grid skirmish after the scout moves and strikes the first sentry">Result.Hit
+......
+..@A..
+....B.
+......
+Scout HP 4 · turn 2 · Outcome.Playing</pre>
+  </figure>
+</section>
+
+<section class="wrap capabilities">
+  <style>
+    .capabilities { padding-block: 1rem 4rem; }
+    .capabilities h2 { margin-bottom: 1.2rem; font-size: clamp(1.7rem, 3vw, 2.28rem); letter-spacing: -.044em; }
+    .capabilities .api-map { max-width: 62rem; }
+    .capabilities .api-map a { color: var(--text); }
+  </style>
+  <h2 id="capabilities">What is in the box</h2>
+  <dl class="api-map">
+    <div><dt><a href="@ROOT@docs/#world-model">Worlds and entities</a></dt><dd>Caller-owned worlds with generational entity handles that name their world, slot, and generation.</dd></div>
+    <div><dt><a href="@ROOT@docs/#components-stores">Typed stores</a></dt><dd>Fixed-size component columns on bounded sparse sets, allocated once with explicit capacities.</dd></div>
+    <div><dt><a href="@ROOT@docs/#passes">Queries and selections</a></dt><dd>Joins, and typed projections with presence and exclusion filters.</dd></div>
+    <div><dt><a href="@ROOT@docs/#change-tracking">Change histories</a></dt><dd>Per-store bounded histories read by independent cursors.</dd></div>
+    <div><dt><a href="@ROOT@docs/#command-queues">Command queues</a></dt><dd>FIFO flushes with one outcome per command.</dd></div>
+    <div><dt><a href="@ROOT@docs/#spatial-index">Spatial index</a></dt><dd>A uniform grid with rectangle, radius, and point walks that survive despawns.</dd></div>
+    <div><dt><a href="@ROOT@docs/#bulk-operations">Bulk operations</a></dt><dd>Snapshot a store’s entities and despawn all, many, or by predicate in one call.</dd></div>
+    <div><dt><a href="@ROOT@docs/#host-integration">Any host</a></dt><dd>The same simulation runs in a terminal and in a Godot Goose host, and replays deterministically.</dd></div>
+  </dl>
+</section>

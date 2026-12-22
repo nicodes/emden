@@ -1,0 +1,7 @@
+queued: 4 of 4
+enqueue when full: Status.Capacity
+command 0: Status.Ok
+command 1: Status.Capacity
+command 2: Status.Ok
+command 3: Status.StaleEntity
+queued after flush: 0, entities: 1
